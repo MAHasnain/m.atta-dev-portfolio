@@ -1,0 +1,256 @@
+.hero {
+ position: relative;
+ isolation: isolate;
+ overflow: hidden;
+ height: 100svh;
+ min-height: 34rem;
+ color: white;
+ background: #645e53;
+}
+.photo {
+ object-fit: cover;
+ object-position: 50% 32%;
+ z-index: -2;
+}
+.hero::after {
+ content: "";
+ position: absolute;
+ inset: 0;
+ z-index: -1;
+ background: linear-gradient(
+  180deg,
+  #15171b65,
+  transparent 28%,
+  transparent 55%,
+  #12141a55
+ );
+}
+.header {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ padding: clamp(1.4rem, 3vw, 3.4rem);
+ font-size: clamp(1rem, 1.25vw, 1.4rem);
+}
+.header nav {
+ display: flex;
+ gap: 2.4rem;
+}
+.header nav a {
+ display: inline-block;
+ position: relative;
+}
+.header nav a::after {
+ content: "";
+ position: absolute;
+ left: 45%;
+ bottom: -0.65rem;
+ background: white;
+ width: 0.35rem;
+ height: 0.35rem;
+ border-radius: 50%;
+ transform: scale(0);
+ transition: 0.2s;
+}
+.header nav a:hover::after,
+.header nav a:focus-visible::after {
+ transform: scale(1);
+}
+.credit {
+ display: inline-flex;
+ align-items: center;
+ gap: 0.4em;
+}
+.credit b {
+ transition: transform 0.4s;
+}
+.credit span {
+ display: grid;
+ overflow: hidden;
+}
+.credit i {
+ grid-area: 1/1;
+ font-style: normal;
+ transition: transform 0.4s;
+}
+.credit i:last-child {
+ transform: translateY(110%);
+}
+.credit:is(:hover, :focus-visible) i:first-child {
+ transform: translateY(-110%);
+}
+.credit:is(:hover, :focus-visible) i:last-child {
+ transform: none;
+}
+.credit:is(:hover, :focus-visible) b {
+ transform: rotate(180deg);
+}
+.location {
+ position: absolute;
+ left: 0;
+ top: 47%;
+ display: flex;
+ align-items: center;
+ gap: 1.5rem;
+ padding: 1rem 1rem 1rem 2rem;
+ border-radius: 0 5rem 5rem 0;
+ background: #202125;
+ line-height: 1.1;
+}
+.location span {
+ background: #515458;
+ border-radius: 50%;
+ width: 3rem;
+ height: 3rem;
+ display: grid;
+ place-items: center;
+ font-size: 2.5rem;
+ animation: spin 12s linear infinite;
+}
+.role {
+ position: absolute;
+ left: 69%;
+ top: 37%;
+ font-size: clamp(1.5rem, 2.6vw, 3.5rem);
+ line-height: 1.16;
+ letter-spacing: -0.04em;
+}
+.role span {
+ display: block;
+ margin-bottom: 1.5em;
+}
+.marquee {
+ position: absolute;
+ bottom: 4%;
+ margin: 0;
+ line-height: 1.05;
+ font-weight: 400;
+ letter-spacing: -0.06em;
+ font-size: clamp(6rem, 14vw, 20rem);
+ white-space: nowrap;
+}
+.marquee span {
+ display: flex;
+ width: max-content;
+}
+.marquee i {
+ font-style: normal;
+}
+.intro {
+ display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+ .intro {
+  display: grid;
+  place-items: center;
+  position: fixed;
+  inset: 0 0 -10vh;
+  padding-bottom: 10vh;
+  background: #17181b;
+  color: #fff;
+  z-index: 100;
+  pointer-events: auto;
+  animation: lift 0.62s cubic-bezier(0.75, 0, 0.22, 1) 1.05s forwards;
+ }
+ .intro span {
+  grid-area: 1/1;
+  display: flex;
+  align-items: center;
+  gap: 0.38em;
+  font-size: clamp(2.3rem, 5vw, 5rem);
+  opacity: 0;
+  animation: greeting 0.15s step-end;
+ }
+ .intro span:last-child {
+  animation-fill-mode: forwards;
+ }
+ .intro b {
+  font-size: 0.55em;
+ }
+ .header,
+ .role {
+  animation: rise 0.7s ease-out 1.15s backwards;
+ }
+}
+@keyframes greeting {
+ 0% {
+  opacity: 1;
+ }
+ 100% {
+  opacity: 0;
+ }
+}
+.intro span:last-child {
+ animation-name: hold;
+}
+@keyframes hold {
+ 0%,
+ 100% {
+  opacity: 1;
+ }
+}
+@keyframes rise {
+ from {
+  opacity: 0;
+  translate: 0 1.3rem;
+ }
+}
+@keyframes lift {
+ 60% {
+  border-radius: 0 0 50% 50% / 0 0 10% 10%;
+ }
+ to {
+  transform: translateY(-101%);
+  visibility: hidden;
+ }
+}
+@keyframes spin {
+ to {
+  transform: rotate(360deg);
+ }
+}
+@media (max-width: 700px) {
+ .header nav {
+  display: none;
+ }
+ .role {
+  left: auto;
+  right: 5%;
+  top: auto;
+  bottom: 24%;
+  font-size: 1.35rem;
+ }
+ .role span {
+  margin-bottom: 0.3em;
+ }
+ .location {
+  top: 27%;
+  padding: 0.7rem 1rem;
+  font-size: 0.76rem;
+  gap: 0.5rem;
+ }
+ .location span {
+  width: 2rem;
+  height: 2rem;
+  font-size: 1.6rem;
+ }
+ .photo {
+  object-position: 51% 30%;
+ }
+}
+@media (prefers-reduced-motion: reduce) {
+ .location span {
+  animation: none;
+ }
+ .credit i,
+ .credit b {
+  transition: none;
+ }
+ .marquee {
+  font-size: clamp(2.8rem, 9vw, 9rem);
+  left: 4%;
+ }
+ .marquee i:nth-child(2) {
+  display: none;
+ }
+}
