@@ -1,0 +1,365 @@
+.page {
+ background: #fff;
+ color: #202124;
+ font-family: Arial, Helvetica, sans-serif;
+}
+.about {
+ max-width: 75rem;
+ margin: auto;
+ padding: clamp(5rem, 12vw, 12rem) 5vw 2rem;
+ display: grid;
+ grid-template-columns: 2fr 1fr;
+ gap: 8%;
+}
+.about h2 {
+ font-size: clamp(2.1rem, 4.1vw, 4.7rem);
+ letter-spacing: -0.055em;
+ line-height: 1.05;
+}
+.about p {
+ line-height: 1.5;
+ margin-bottom: 2rem;
+}
+.circle,
+.menu,
+.close {
+ color: white;
+ background: #202125;
+ border-radius: 50%;
+ display: inline-grid;
+ place-items: center;
+}
+.circle {
+ width: clamp(7rem, 11vw, 11rem);
+ aspect-ratio: 1;
+}
+/* The dialog spans the viewport so the toggle stays anchored while the panel travels. */
+.menu,
+.close {
+ position: fixed;
+ right: clamp(1rem, 2vw, 2.5rem);
+ top: clamp(1rem, 2vw, 2.5rem);
+ width: clamp(3.75rem, 5.5vw, 6rem);
+ aspect-ratio: 1;
+ border: 0;
+ cursor: pointer;
+ z-index: 9;
+}
+.menu {
+ border: 1px solid rgb(255 255 255 / 28%);
+ visibility: hidden;
+ scale: 0;
+ transition:
+  scale 0.42s,
+  visibility 0.42s,
+  background 0.3s;
+}
+.menu[data-show="true"] {
+ visibility: visible;
+ scale: 1;
+}
+.bars {
+ position: relative;
+ width: 32%;
+ height: 1rem;
+ display: block;
+}
+.bars i {
+ position: absolute;
+ left: 0;
+ top: 50%;
+ width: 100%;
+ height: 2px;
+ background: currentColor;
+ transform: translateY(-4px);
+}
+.bars i + i {
+ transform: translateY(4px);
+}
+.close {
+ background: #3644af;
+}
+.close .bars i {
+ animation: crossA 0.38s both;
+}
+.close .bars i + i {
+ animation: crossB 0.38s both;
+}
+.drawer {
+ position: fixed;
+ inset: 0;
+ width: 100%;
+ height: 100dvh;
+ max-width: none;
+ max-height: none;
+ margin: 0;
+ padding: 0;
+ border: 0;
+ background: transparent;
+ color: rgb(255, 255, 255);
+ overflow: hidden;
+}
+.drawer::backdrop {
+ background: #15171a38;
+ animation: shade 0.55s both;
+}
+.drawer[data-closing]::backdrop {
+ animation: unshade 0.5s both;
+}
+.panel {
+ position: absolute;
+ inset: 0 0 0 auto;
+ width: 40%;
+ background: #202125;
+ animation: panelEnter 0.62s cubic-bezier(0.65, 0, 0.2, 1) both;
+}
+.panel::before {
+ content: "";
+ position: absolute;
+ right: 99.8%;
+ top: 0;
+ height: 100%;
+ width: 0;
+ background: inherit;
+ border-radius: 100% 0 0 100%;
+ animation: flatten 0.62s both;
+}
+.drawer[data-closing] .panel {
+ animation: panelExit 0.5s cubic-bezier(0.6, 0, 0.3, 1) both;
+}
+.drawer[data-closing] .panel::before {
+ animation: bulge 0.5s both;
+}
+.drawer[data-closing] .bars i {
+ animation: uncrossA 0.32s both;
+}
+.drawer[data-closing] .bars i + i {
+ animation: uncrossB 0.32s both;
+}
+.panelContent {
+ height: 100%;
+ overflow: auto;
+ display: flex;
+ flex-direction: column;
+ justify-content: space-between;
+ gap: 2rem;
+ padding: clamp(6rem, 18vh, 12rem) 16% clamp(1.75rem, 6vh, 5rem);
+}
+.caption {
+ font-size: 0.72rem;
+ text-transform: uppercase;
+ letter-spacing: 0.06em;
+ color: #b4b5bd;
+ margin-bottom: 1.25rem;
+}
+.panel nav {
+ border-top: 1px solid #ffffff38;
+ padding-top: clamp(1rem, 3vh, 3rem);
+ display: grid;
+ row-gap: clamp(0.75rem, 1.8vh, 1.5rem);
+}
+.panel nav a {
+ display: block;
+ padding: 0.05em 0;
+ font-size: clamp(2.4rem, min(4.8vw, 8vh), 6rem);
+ letter-spacing: -0.055em;
+ line-height: 1.13;
+}
+.panel nav span,
+.social {
+ position: relative;
+ display: inline-block;
+}
+.panel nav span::before {
+ content: "";
+ position: absolute;
+ top: 50%;
+ right: calc(100% + clamp(1rem, 1.6vw, 2rem));
+ translate: 0 -50%;
+ width: 0.085em;
+ height: 0.085em;
+ border-radius: 50%;
+ background: white;
+ scale: 0;
+ transition: scale 0.24s;
+}
+.panel nav a:is(:hover, :focus-visible, [aria-current="page"]) span::before {
+ scale: 1;
+}
+@keyframes crossA {
+ from {
+  transform: translateY(-4px);
+ }
+ to {
+  transform: rotate(45deg);
+ }
+}
+@keyframes crossB {
+ from {
+  transform: translateY(4px);
+ }
+ to {
+  transform: rotate(-45deg);
+ }
+}
+@keyframes uncrossA {
+ from {
+  transform: rotate(45deg);
+ }
+ to {
+  transform: translateY(-4px);
+ }
+}
+@keyframes uncrossB {
+ from {
+  transform: rotate(-45deg);
+ }
+ to {
+  transform: translateY(4px);
+ }
+}
+@keyframes shade {
+ from {
+  opacity: 0;
+ }
+ to {
+  opacity: 1;
+ }
+}
+@keyframes unshade {
+ from {
+  opacity: 1;
+ }
+ to {
+  opacity: 0;
+ }
+}
+@keyframes panelEnter {
+ from {
+  transform: translateX(120%);
+ }
+ to {
+  transform: none;
+ }
+}
+@keyframes panelExit {
+ from {
+  transform: none;
+ }
+ to {
+  transform: translateX(125%);
+ }
+}
+@keyframes flatten {
+ from {
+  width: 20%;
+ }
+ to {
+  width: 0;
+ }
+}
+@keyframes bulge {
+ from {
+  width: 0;
+ }
+ to {
+  width: 20%;
+ }
+}
+.footer {
+ --curve: 85px;
+ position: relative;
+ background: #202125;
+ color: #fff;
+ padding: clamp(7rem, 14vw, 14rem) max(7%, calc((100% - 65rem) / 2)) 5rem;
+ overflow: hidden;
+}
+.footer::before {
+ content: "";
+ position: absolute;
+ inset: -1px -6% auto;
+ height: var(--curve);
+ border-radius: 0 0 50% 50% / 0 0 100% 100%;
+ background: var(--footer-seam, #fff);
+}
+.footer h2 {
+ font-size: clamp(3.8rem, 8vw, 8rem);
+ line-height: 0.98;
+ letter-spacing: -0.065em;
+}
+.rule {
+ height: 1px;
+ background: #ffffff40;
+ position: relative;
+ margin: 4.8rem 0;
+}
+.rule .circle {
+ position: absolute;
+ right: 5%;
+ top: 50%;
+ translate: 0 -50%;
+ background: #3644af;
+}
+.contacts {
+ display: flex;
+ gap: 0.7rem;
+ flex-wrap: wrap;
+}
+@keyframes enter {
+ from {
+  transform: translateX(110%);
+ }
+}
+@keyframes bend {
+ from {
+  width: 7rem;
+ }
+ to {
+  width: 0;
+ }
+}
+@media (max-width: 700px) {
+ .menu {
+  visibility: visible;
+  scale: 1;
+  right: 1rem;
+  top: 1rem;
+  width: 3.5rem;
+  height: 3.5rem;
+ }
+ .about {
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+ }
+ .panel {
+  width: min(92vw, 32rem);
+ }
+}
+@media (prefers-reduced-motion: reduce) {
+ .page *,
+ .page *::before,
+ .page *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+ }
+}
+@media (prefers-reduced-motion: no-preference) {
+ .drawer[open]:not([data-closing]) nav a {
+  animation: linkIn 0.45s ease-out backwards;
+ }
+ .drawer[open] nav a:nth-child(2) {
+  animation-delay: 0.06s;
+ }
+ .drawer[open] nav a:nth-child(3) {
+  animation-delay: 0.1s;
+ }
+ .drawer[open] nav a:nth-child(4) {
+  animation-delay: 0.14s;
+ }
+}
+@keyframes linkIn {
+ from {
+  opacity: 0;
+  transform: translateX(1.4rem);
+ }
+}
