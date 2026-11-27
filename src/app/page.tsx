@@ -11,9 +11,9 @@ export default function Home() {
     <PortfolioMotion />
     <section id="about" className={s.about}>
       <h2>I design and build software for the way people work.</h2>
-      <div><p>From a document approval system to a showroom catalog, I turn business requirements into interfaces, APIs and working products.</p><Link className={`action ${s.circle}`} href="/about">About me ↗</Link></div>
+      <div><p>From a document approval system to a showroom catalog, I turn business requirements into interfaces, APIs and working products.</p><Link className={`action ${s.circle}`} href="/about">About me</Link></div>
     </section>
-    <div id="work"><SelectedWork /><div className="more-work"><Link className="action pill" href="/work">More work ↗</Link></div></div>
+    <div id="work"><SelectedWork /><div className="more-work"><Link className="action pill" href="/work">More work</Link></div></div>
     <Footer />
   </main>;
 }

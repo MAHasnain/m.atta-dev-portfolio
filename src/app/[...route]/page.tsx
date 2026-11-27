@@ -30,8 +30,8 @@ function Header({ current }: { current: string }) {
 }
 
 const services = [
-    { title: "Catalogs & storefronts", description: "I design the path from browsing a collection to choosing a product. For Arco Bath, that meant giving buyers room to inspect finishes and compare specifications before a showroom visit.", project: "Arco Bath", slug: "arco-bath" },
     { title: "Internal software", description: "I build tools around the people using them. In EDMS, a reviewer can open a document, check its history and find the approval they’re responsible for.", project: "EDMS", slug: "edms" },
+    { title: "E-commerce storefronts", description: "For Malik Brand Zone, I built a storefront where shoppers can check sizes and stock before ordering. The owner manages products, banners and orders from a phone.", project: "Malik Brand Zone", slug: "malik-brand-zone" },
     { title: "Custom workflows", description: "I connect what a customer submits to what your team needs next. For an embroidery quote, that means the brief and the original artwork arrive together.", project: "MS Crown Stitch", slug: "ms-crown-stitch" },
 ];
 
@@ -44,7 +44,7 @@ function About() {
                 <p>At Envision Technologies, that meant building document workflows around departments, reviewers and permissions. For MS Crown Stitch, it meant making sure a customer’s artwork reaches the person preparing the quote.</p>
                 <Link className="action pill" href="/work">Explore my work ↗</Link></div>
             <div className="about-portrait">
-                <Image src="/portrait.webp" alt="Muhammad Atta ul Hasnain" width={780} height={650} sizes="(max-width:700px) 90vw, 48vw" />
+                <Image src="/MAH.webp" alt="Muhammad Atta ul Hasnain" width={780} height={650} sizes="(max-width:700px) 90vw, 48vw" />
             </div>
         </div>
         <section className="about-services" aria-labelledby="about-services-title">
@@ -68,14 +68,14 @@ function CaseStudy({ project }: { project: typeof projects[number] }) {
         <h1>{project.name}<span>.</span></h1>
         <p className="case-lede">{project.summary}</p>
         <dl className="case-meta">{[["Role", project.role], ["Focus", project.type], ["Tools & scope", project.stack]].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-        {project.image && <figure className="case-image"><Image src={project.image} alt={project.alt} width={1200} height={620} sizes="90vw" /></figure>}
+        {project.image && <figure className="case-image"><Image src={project.image} alt={project.alt} width={1200} height={620} sizes="90vw" loading="eager" /></figure>}
         <div className="case-details"><section><h2>The challenge</h2><p>{project.challenge}</p></section><section><h2>What I built</h2><p>{project.delivery}</p>{project.live && <a className="action pill" href={project.live} target="_blank" rel="noreferrer">Visit website ↗</a>}</section></div>
         <section className="case-navigation" aria-label="Continue exploring">
             <Link className="case-destination" href={"/work/" + next.slug}>
-                <small>Next case study</small><strong>{next.name} ↗</strong>
+                <small>Next case study</small><strong>{next.name}</strong>
                 {next.image && <Image src={next.image} alt="" width={560} height={280} sizes="(max-width:700px) 70vw, 24vw" />}
             </Link>
-            <Link className="action pill" href="/work">All work ↗</Link>
+            <Link className="action pill" href="/work">All work</Link>
         </section>
     </article>;
 }

@@ -10,6 +10,16 @@ import styles from "./SelectedWork.module.css";
 
 gsap.registerPlugin(useGSAP);
 
+const featured = ["edms", "envision-consulting", "malik-brand-zone", "ms-crown-stitch"]
+  .flatMap(slug => projects.filter(project => project.slug === slug));
+
+function Wordmark({ project }: { project: typeof projects[number] }) {
+  return <div className="work-art" data-project={project.slug} aria-hidden="true"
+    style={{ height: "100%", alignItems: "end", paddingBottom: "12%" }}>
+    <span>{project.name}</span>
+  </div>;
+}
+
 export default function SelectedWork() {
   const section = useRef<HTMLElement>(null);
   const preview = useRef<HTMLDivElement>(null);
@@ -52,10 +62,11 @@ export default function SelectedWork() {
     <section className={styles.section} aria-labelledby="selected-work">
       <h2 id="selected-work">Selected work</h2>
       <nav ref={section} aria-label="Selected projects">
-        {projects.slice(0, 4).map((project, index) => (
+        {featured.map((project, index) => (
           <Link key={project.slug} href={`/work/${project.slug}`} className={styles.row}
             onPointerEnter={() => setActive(index)}>
-            <Image className={styles.thumb} src={project.image!} alt={project.alt!} width={600} height={300} />
+            {project.image ? <Image className={styles.thumb} src={project.image} alt={project.alt ?? ""} width={600} height={300} />
+              : <div className={styles.thumb}><Wordmark project={project} /></div>}
             <span className={styles.name}>{project.name}</span>
             <span className={styles.type}>{project.type}</span>
             <span aria-hidden="true">↗</span>
@@ -64,7 +75,9 @@ export default function SelectedWork() {
       </nav>
       <div ref={preview} className={styles.preview} aria-hidden="true">
         <div className={styles.track} style={{ transform: "translateY(-" + active * 100 + "%)" }}>
-          {projects.slice(0, 4).map(project => <div key={project.name}><Image src={project.image!} alt="" fill sizes="(min-width: 1700px) 544px, 32vw" /></div>)}
+          {featured.map(project => <div key={project.slug}>{project.image
+            ? <Image src={project.image} alt="" fill sizes="(min-width: 1700px) 544px, 32vw" />
+            : <Wordmark project={project} />}</div>)}
         </div>
         <span className={styles.view}>View</span>
       </div>
