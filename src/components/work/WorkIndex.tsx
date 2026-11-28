@@ -6,13 +6,14 @@ import { MotionLink as Link } from "../../app/RouteCurtain";
 import { projects } from "../../data/projects";
 
 type Project = typeof projects[number];
-const filters = ["All", "Design", "Development", "Archive"] as const;
+const filters = ["All", "Design", "Development"] as const;
 type Filter = typeof filters[number];
 
 function matches(project: Project, filter: Filter) {
-    if (filter === "Archive") return Boolean(project.archived);
     return !project.archived && (filter !== "Design" || project.design);
 }
+
+const archive = projects.filter(project => project.archived);
 
 function Cover({ project }: { project: Project }) {
     return <div className="work-art" data-project={project.slug} aria-hidden="true">
@@ -22,14 +23,14 @@ function Cover({ project }: { project: Project }) {
     </div>;
 }
 
-export default function WorkIndex() {
+export default function WorkIndex({ archived = false }: { archived?: boolean }) {
     const [filter, setFilter] = useState<Filter>("All");
     const [layout, setLayout] = useState<"list" | "grid">("list");
     const [active, setActive] = useState<Project>(projects[0]);
     const [showCursor, setShowCursor] = useState(false);
     const cursor = useRef<HTMLDivElement>(null);
     const pointer = useRef<{ x: number; y: number } | null>(null);
-    const visible = projects.filter(project => matches(project, filter));
+    const visible = archived ? archive : projects.filter(project => matches(project, filter));
 
     useEffect(() => {
         const hide = () => { pointer.current = null; setShowCursor(false); };
@@ -59,14 +60,24 @@ export default function WorkIndex() {
         setShowCursor(true);
     }
 
+    function renderEntry(project: Project) {
+        return <Link className="work-entry" data-work-slug={project.slug} key={project.slug} href={'/work/' + project.slug}
+            onPointerEnter={e => follow(e, project)} onPointerMove={e => follow(e, project)}
+            onPointerLeave={() => { pointer.current = null; setShowCursor(false); }} onClick={() => setShowCursor(false)}>
+            {layout === "grid" && <Cover project={project} />}
+            <strong data-magnet-label>{project.name}</strong><span>{project.type}</span>
+            <span>{project.design ? "Design & Development" : "Development"}</span>
+        </Link>;
+    }
+
     return <section className="work-index" aria-labelledby="work-title">
-        <h1 id="work-title">Designing and building<br />digital products.</h1>
+        <h1 id="work-title">{archived ? "Project archive." : <>Designing and building<br />digital products.</>}</h1>
         <div className="work-toolbar">
-            <div role="group" aria-label="Filter projects">{filters.map(item =>
+            {archived ? <Link href="/work" className="action pill">Back to work</Link> : <div role="group" aria-label="Filter projects">{filters.map(item =>
                 <button key={item} className="action pill" aria-pressed={filter === item}
                     onClick={() => { setShowCursor(false); setFilter(item); }}>
-                    {item}<sup>{projects.filter(p => matches(p, item)).length}</sup>
-                </button>)}</div>
+                    {item}{item !== "All" && <sup>{projects.filter(p => matches(p, item)).length}</sup>}
+                </button>)}</div>}
             <div role="group" aria-label="Project layout">{(["list", "grid"] as const).map(mode =>
                 <button key={mode} type="button" aria-label={mode + " layout"} aria-pressed={mode === layout}
                     className="action layout-control" onClick={() => { setShowCursor(false); setLayout(mode); }}>
@@ -75,14 +86,11 @@ export default function WorkIndex() {
         </div>
         <div className="work-results" data-layout={layout}>
             {layout === "list" && <div className="work-head" aria-hidden="true"><span>Project</span><span>Focus</span><span>Services</span></div>}
-            {visible.map(project => <Link className="work-entry" data-work-slug={project.slug} key={project.slug} href={'/work/' + project.slug}
-                onPointerEnter={e => follow(e, project)} onPointerMove={e => follow(e, project)}
-                onPointerLeave={() => { pointer.current = null; setShowCursor(false); }} onClick={() => setShowCursor(false)}>
-                {layout === "grid" && <Cover project={project} />}
-                <strong data-magnet-label>{project.name}</strong><span>{project.type}</span>
-                <span>{project.design ? "Design & Development" : "Development"}</span>
-            </Link>)}
+            {visible.map(renderEntry)}
         </div>
+        {!archived && <div className="mt-12 flex justify-center">
+            <Link href="/work/archive" className="action pill">Archive <sup className="ml-1">{archive.length}</sup></Link>
+        </div>}
         <div ref={cursor} className="work-cursor" data-layout={layout} data-visible={showCursor} aria-hidden="true">
             {layout === "list" && <div className="work-film" style={{ transform: `translateY(-${Math.max(0, visible.indexOf(active)) * 100}%)` }}>
                 {visible.map(project => <Cover key={project.slug} project={project} />)}

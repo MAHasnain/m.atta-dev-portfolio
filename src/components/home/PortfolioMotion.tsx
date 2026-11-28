@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import s from "./Portfolio.module.css";
+import { ArrowUpRight } from "lucide-react";
 
 export default function PortfolioMotion({ current = "home" }: { current?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -76,7 +77,7 @@ export default function PortfolioMotion({ current = "home" }: { current?: string
       panel.close(); delete panel.dataset.closing; setOpen(false);
     };
     const exit = panel.querySelector("aside")?.getAnimations()
-      .find(animation => (animation as CSSAnimation).animationName?.includes("panelExit"));
+      .find(animation => (animation as CSSTransition).transitionProperty === "clip-path");
     if (exit) exit.finished.then(finish, finish);
     else finish();
   }
@@ -97,10 +98,12 @@ export default function PortfolioMotion({ current = "home" }: { current?: string
               </Link>;
             })}</nav>
           </div>
-          <div><p className={s.caption}>Socials</p><a className={s.social} href="https://www.linkedin.com/in/m-atta-ul-hasnain">LinkedIn ↗</a></div>
+          <div><p className={s.caption}>Socials</p><a className={s.social} href="https://www.linkedin.com/in/m-atta-ul-hasnain">LinkedIn
+            <ArrowUpRight size={18} strokeWidth={1.5} aria-hidden="true" /></a>
+          </div>
         </div>
       </aside>
-      <button type="button" className={`action ${s.close}`} aria-label="Close navigation" onClick={() => close()}>{bars}</button>
+      <button autoFocus type="button" className={`action ${s.close}`} aria-label="Close navigation" onClick={() => close()}>{bars}</button>
     </dialog>
   </>;
 }

@@ -1,12 +1,13 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { MotionLink as Link } from "../../app/RouteCurtain";
+import { MotionLink as Link } from "@/app/RouteCurtain";
 import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { projects } from "../../data/projects";
+import { projects } from "@/data/projects";
 import styles from "./SelectedWork.module.css";
+import { ArrowUpRight } from "lucide-react";
 
 gsap.registerPlugin(useGSAP);
 
@@ -69,7 +70,7 @@ export default function SelectedWork() {
               : <div className={styles.thumb}><Wordmark project={project} /></div>}
             <span className={styles.name}>{project.name}</span>
             <span className={styles.type}>{project.type}</span>
-            <span aria-hidden="true">↗</span>
+            <span aria-hidden="true"><ArrowUpRight /></span>
           </Link>
         ))}
       </nav>

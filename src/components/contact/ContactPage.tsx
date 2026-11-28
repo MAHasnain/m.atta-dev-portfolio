@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import type { FormEvent } from "react";
 
@@ -53,7 +54,7 @@ export default function ContactPage() {
             <section><h2>Contact details</h2><a href={"mailto:" + email}>{email}</a>
                 <a href="tel:+923363237543">+92 336 3237543</a></section>
             <section><h2>Based in</h2><p>Karachi, Pakistan</p></section>
-            <section><h2>Socials</h2><a href="https://www.linkedin.com/in/m-atta-ul-hasnain">LinkedIn ↗</a></section>
+            <section><h2>Socials</h2><a href="https://www.linkedin.com/in/m-atta-ul-hasnain">LinkedIn <ArrowUpRight /></a></section>
         </aside>
     </section>;
 }

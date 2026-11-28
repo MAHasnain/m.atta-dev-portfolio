@@ -97,7 +97,7 @@
  border: 0;
  background: transparent;
  color: white;
- overflow: hidden;
+ overflow: clip;
 }
 .drawer::backdrop {
  background: #15171a38;
@@ -107,28 +107,31 @@
  animation: unshade 0.5s both;
 }
 .panel {
+ --edge: clamp(5rem, 12vw, 13rem);
+ --bow: inset(0 0 0 0 round var(--edge) 0 0 var(--edge) / 50% 0 0 50%);
  position: absolute;
  inset: 0 0 0 auto;
  width: 40%;
  background: #202125;
- animation: panelEnter 0.62s cubic-bezier(0.65, 0, 0.2, 1) both;
+ transform: translateX(0);
+ clip-path: inset(0 0 0 0 round 0 0 0 0 / 50% 0 0 50%);
+ /* The middle arrives first. The two corners settle after the sheet slows. */
+ transition:
+  transform 0.72s cubic-bezier(0.68, 0, 0.16, 1),
+  clip-path 0.6s cubic-bezier(0.3, 0, 0.2, 1) 0.22s;
 }
-.panel::before {
- content: "";
- position: absolute;
- right: 99.8%;
- top: 0;
- height: 100%;
- width: 0;
- background: inherit;
- border-radius: 100% 0 0 100%;
- animation: flatten 0.62s both;
+@starting-style {
+ .drawer[open] .panel {
+  transform: translateX(100%);
+  clip-path: var(--bow);
+ }
 }
 .drawer[data-closing] .panel {
- animation: panelExit 0.5s cubic-bezier(0.6, 0, 0.3, 1) both;
-}
-.drawer[data-closing] .panel::before {
- animation: bulge 0.5s both;
+ transform: translateX(100%);
+ clip-path: inset(0 0 0 1px round var(--edge) 0 0 var(--edge) / 50% 0 0 50%);
+ transition:
+  transform 0.58s cubic-bezier(0.55, 0.01, 0.34, 1),
+  clip-path 0.58s cubic-bezier(0.12, 0.72, 0.25, 1);
 }
 .drawer[data-closing] .bars i {
  animation: uncrossA 0.32s both;
@@ -169,6 +172,15 @@
 .social {
  position: relative;
  display: inline-block;
+}
+.social {
+ display: inline-flex;
+ align-items: center;
+ gap: 0.25em;
+ white-space: nowrap;
+}
+.social svg {
+ flex: none;
 }
 .panel nav span::before {
  content: "";
@@ -307,19 +319,6 @@
  gap: 0.7rem;
  flex-wrap: wrap;
 }
-@keyframes enter {
- from {
-  transform: translateX(110%);
- }
-}
-@keyframes bend {
- from {
-  width: 7rem;
- }
- to {
-  width: 0;
- }
-}
 @media (max-width: 700px) {
  .menu {
   visibility: visible;
@@ -334,7 +333,13 @@
   gap: 1.5rem;
  }
  .panel {
-  width: min(92vw, 32rem);
+  width: 100%;
+ }
+ .close {
+  right: 1rem;
+  top: 1rem;
+  width: 3.5rem;
+  height: 3.5rem;
  }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -346,22 +351,46 @@
  }
 }
 @media (prefers-reduced-motion: no-preference) {
- .drawer[open]:not([data-closing]) nav a {
-  animation: linkIn 0.45s ease-out backwards;
+ .panel nav a,
+ .panelContent .caption,
+ .panelContent .social {
+  opacity: 1;
+  translate: 0;
+  transition:
+   opacity 0.48s ease var(--delay, 0.16s),
+   translate 0.66s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0.16s);
  }
- .drawer[open] nav a:nth-child(2) {
-  animation-delay: 0.06s;
+ .panel nav a:nth-child(2) {
+  --delay: 0.21s;
  }
- .drawer[open] nav a:nth-child(3) {
-  animation-delay: 0.1s;
+ .panel nav a:nth-child(3) {
+  --delay: 0.26s;
  }
- .drawer[open] nav a:nth-child(4) {
-  animation-delay: 0.14s;
+ .panel nav a:nth-child(4) {
+  --delay: 0.31s;
+ }
+ @starting-style {
+  .drawer[open] .panel nav a,
+  .drawer[open] .caption,
+  .drawer[open] .social {
+   opacity: 0;
+   translate: clamp(1rem, 2.6vw, 3rem) 0;
+  }
+ }
+ .drawer[data-closing] .panel nav a,
+ .drawer[data-closing] .caption,
+ .drawer[data-closing] .social {
+  opacity: 0;
+  translate: 1.75rem 0;
+  transition-delay: 0s;
+  transition-duration: 0.23s;
  }
 }
-@keyframes linkIn {
- from {
-  opacity: 0;
-  transform: translateX(1.4rem);
+@media (prefers-reduced-motion: reduce) {
+ .drawer,
+ .drawer *,
+ .drawer::backdrop {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0s !important;
  }
 }

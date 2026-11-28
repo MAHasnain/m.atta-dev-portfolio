@@ -1,6 +1,7 @@
-import { MotionLink as Link } from "../../app/RouteCurtain";
+import { MotionLink as Link } from "@/app/RouteCurtain";
 import Image from "next/image";
 import s from "./HomeHero.module.css";
+import { ArrowDownRight, Globe } from "lucide-react";
 
 export default function HomeHero() {
   return (
@@ -13,8 +14,15 @@ export default function HomeHero() {
           </a>
           <nav aria-label="Portfolio">{["Work", "About", "Contact"].map(label => <Link key={label} href={"/" + label.toLowerCase()} data-magnetic>{label}</Link>)}</nav>
         </header>
-        <div className={s.location}>Based in<br />Karachi, Pakistan <span aria-hidden="true">🌐︎</span></div>
-        <div className={s.role}><span aria-hidden="true">↘</span>Full-stack developer<br />&amp; UI/UX designer</div>
+        <div className={s.location}>Based in<br />Karachi, Pakistan <span aria-hidden="true"><span aria-hidden="true">
+          <Globe size="1em" strokeWidth={1.5} />
+        </span>
+        </span></div>
+        <div className={s.role}><span aria-hidden="true">
+          <span aria-hidden="true">
+            <ArrowDownRight size="1em" strokeWidth={1.5} />
+          </span>
+        </span>Full-stack developer<br />&amp; UI/UX designer</div>
         <h1 className={s.marquee} aria-label="M. Atta ul Hasnain"><span data-marquee aria-hidden="true">{[0, 1].map(i => <i key={i}>M. Atta ul Hasnain —&nbsp;</i>)}</span></h1>
       </section>
     </>
