@@ -7,6 +7,7 @@ import { projects } from "@/data/projects";
 import PortfolioMotion from "@/components/home/PortfolioMotion";
 import Footer from "@/components/home/Footer";
 import { ArrowUpRight } from "lucide-react";
+import { caseStudies } from "@/data/caseStudies";
 
 type Props = { params: Promise<{ route: string[] }> };
 
@@ -62,24 +63,154 @@ function About() {
     </div>;
 }
 
-function CaseStudy({ project }: { project: typeof projects[number] }) {
-    const collection = projects.filter(item => Boolean(item.archived) === Boolean(project.archived));
-    const next = collection[(collection.indexOf(project) + 1) % collection.length];
-    return <article className="folio-content">
-        <Link href="/work" className="folio-kicker">← All work</Link>
-        <h1>{project.name}<span>.</span></h1>
-        <p className="case-lede">{project.summary}</p>
-        <dl className="case-meta">{[["Role", project.role], ["Focus", project.type], ["Tools & scope", project.stack]].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-        {project.image && <figure className="case-image"><Image src={project.image} alt={project.alt} width={1200} height={620} sizes="90vw" /></figure>}
-        <div className="case-details"><section><h2>The challenge</h2><p>{project.challenge}</p></section><section><h2>What I built</h2><p>{project.delivery}</p>{project.live && <a className="action pill" href={project.live} target="_blank" rel="noreferrer">Visit website <ArrowUpRight /></a>}</section></div>
-        <section className="case-navigation" aria-label="Continue exploring">
-            <Link className="case-destination" href={"/work/" + next.slug}>
-                <small>Next case study</small><strong>{next.name} </strong>
-                {next.image && <Image src={next.image} alt="" width={560} height={280} sizes="(max-width:700px) 70vw, 24vw" />}
+function CaseStudy({ project }: { project: (typeof projects)[number] }) {
+    const study = caseStudies[project.slug];
+
+    const collection = projects.filter(
+        (item) => Boolean(item.archived) === Boolean(project.archived),
+    );
+
+    const currentIndex = collection.findIndex(
+        (item) => item.slug === project.slug,
+    );
+
+    const nextProject = collection[(currentIndex + 1) % collection.length];
+    const backHref = project.archived ? "/work/archive" : "/work";
+    const backLabel = project.archived ? "Project archive" : "All work";
+
+    return (
+        <article className="folio-content">
+            <Link href={backHref} className="folio-kicker">
+                ← {backLabel}
             </Link>
-            <Link className="action pill" href="/work">All work </Link>
-        </section>
-    </article>;
+
+            <h1>
+                {project.name}
+                <span>.</span>
+            </h1>
+
+            <p className="case-lede">{study?.intro ?? project.summary}</p>
+
+            <div className="mx-auto my-16 max-w-5xl sm:my-24">
+                <section className="border-t border-current/20 py-8 sm:py-12">
+                    <h2>The challenge</h2>
+                    <p className="max-w-[66ch] text-lg leading-relaxed">
+                        {study?.challenge ?? project.challenge}
+                    </p>
+                </section>
+
+                {study ? (
+                    <>
+                        {study.sections.map((section) => (
+                            <section
+                                key={section.title}
+                                className="border-t border-current/20 py-8 sm:py-12"
+                            >
+                                <h2>{section.title}</h2>
+
+                                <p className="max-w-[66ch] text-lg leading-relaxed">
+                                    {section.body}
+                                </p>
+
+                                {section.image && (
+                                    <figure className="mt-8">
+                                        <a
+                                            href={section.image.src}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            aria-label={`Open full-size screenshot: ${section.title}`}
+                                            className="block cursor-zoom-in bg-neutral-100 p-2 sm:p-6"
+                                        >
+                                            <Image
+                                                src={section.image.src}
+                                                alt={section.image.alt}
+                                                width={section.image.width}
+                                                height={section.image.height}
+                                                sizes={
+                                                    section.image.width < section.image.height
+                                                        ? "(max-width: 480px) 86vw, 420px"
+                                                        : "(max-width: 1100px) 86vw, 960px"
+                                                }
+                                                className={
+                                                    section.image.width < section.image.height
+                                                        ? "mx-auto h-auto w-full max-w-[420px]"
+                                                        : "h-auto w-full"
+                                                }
+                                            />
+                                        </a>
+                                    </figure>
+                                )}
+                            </section>
+                        ))}
+
+                        <section className="border-t border-current/20 py-8 sm:py-12">
+                            <h2>What changed</h2>
+                            <p className="max-w-[66ch] text-lg leading-relaxed">
+                                {study.outcome}
+                            </p>
+                        </section>
+                    </>
+                ) : (
+                    <section className="border-t border-current/20 py-8 sm:py-12">
+                        <h2>What I built</h2>
+                        <p className="max-w-[66ch] text-lg leading-relaxed">
+                            {project.delivery}
+                        </p>
+                    </section>
+                )}
+
+                {project.live && (
+                    <a
+                        className="action pill"
+                        href={project.live}
+                        target="_blank"
+                        rel="noreferrer"
+                    >
+                        Visit website <ArrowUpRight />
+                    </a>
+                )}
+            </div>
+
+            <dl className="case-meta">
+                <div>
+                    <dt>My role</dt>
+                    <dd>{project.role}</dd>
+                </div>
+                <div>
+                    <dt>Project focus</dt>
+                    <dd>{project.type}</dd>
+                </div>
+                <div>
+                    <dt>Tools & scope</dt>
+                    <dd>{project.stack}</dd>
+                </div>
+            </dl>
+
+            <section className="case-navigation" aria-label="Continue exploring">
+                <Link
+                    className="case-destination"
+                    href={`/work/${nextProject.slug}`}
+                >
+                    <small>Next case study</small>
+                    <strong>{nextProject.name}</strong>
+
+                    {nextProject.image && (
+                        <Image
+                            src={nextProject.image}
+                            alt=""
+                            width={560}
+                            height={280}
+                            sizes="(max-width: 700px) 70vw, 24vw"
+                        />
+                    )}
+                </Link>
+
+                <Link className="action pill" href={backHref}>
+                    {backLabel}
+                </Link>
+            </section>
+        </article>
+    );
 }
 
 function ContactSocials() {
