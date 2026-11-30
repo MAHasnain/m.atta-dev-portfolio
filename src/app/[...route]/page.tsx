@@ -47,7 +47,7 @@ function About() {
                 <p>At Envision Technologies, that meant building document workflows around departments, reviewers and permissions. For MS Crown Stitch, it meant making sure a customer’s artwork reaches the person preparing the quote.</p>
                 <Link className="action pill" href="/work">Explore my work <ArrowUpRight /></Link></div>
             <div className="about-portrait">
-                <Image src="/portrait.webp" alt="Muhammad Atta ul Hasnain" width={780} height={650} sizes="(max-width:700px) 90vw, 48vw" />
+                <Image src="/MAH.webp" alt="Muhammad Atta ul Hasnain" width={780} height={650} sizes="(max-width:700px) 90vw, 48vw" />
             </div>
         </div>
         <section className="about-services" aria-labelledby="about-services-title">
